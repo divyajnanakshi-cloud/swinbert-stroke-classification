@@ -1,0 +1,50 @@
+# Default configuration for the stroke-technique classifier.
+# Paths are relative to the working directory; override any of them on the CLI.
+
+data:
+  # Annotation sheet: one row per stroke, with the source video, start/end time
+  # and one column per technique attribute.
+  annotations_csv: data/attributes.csv
+  raw_video_dir: data/raw_videos          # full-length source videos
+  clip_dir: data/clips                    # per-stroke clips cut from the raw videos
+  resized_dir: data/clips_resized         # clips rescaled to `short_edge` pixels
+  split_dir: data/splits                  # train.csv / val.csv / test.csv
+  clip_tag: lift                          # clips are named <video>_<tag>_<stroke>.mp4
+  pre_roll_seconds: 1.0                   # extra context kept before each stroke
+  short_edge: 256
+  train_ratio: 0.8
+  val_ratio: 0.1
+  seed: 42
+
+# Technique attributes predicted by the multi-head classifier.
+# Each is a categorical column in the annotation sheet.
+attributes:
+  - squat_position
+  - racquet_carriage
+  - leg_stance
+  - lunge_length
+  - non_racquet_hand
+  - knee_alignment
+  - time_of_lift
+  - racquet_hand
+  - movement
+  - overall lift
+
+model:
+  encoder: facebook/timesformer-base-finetuned-k600
+  decoder: gpt2
+  num_frames: 16                          # frames sampled uniformly per clip
+  pooling: mean                           # "mean" over tokens, "cls" (first) or "last"
+  max_text_length: 50
+  lm_loss_weight: 1.0                     # weight of the GPT-2 description loss
+  cls_loss_weight: 1.0                    # weight of the per-attribute classification loss
+
+train:
+  output_dir: outputs/run
+  epochs: 50
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  batch_size: 1
+  num_workers: 1
+  early_stopping_patience: 5
+  report_to: none                         # e.g. "wandb" (needs WANDB_API_KEY in the env)

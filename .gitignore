@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Data, videos and model outputs (never committed)
+/data/
+/outputs/
+/runs/
+/wandb/
+checkpoint-*/
+*.mp4
+*.avi
+*.mov
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.parquet
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
